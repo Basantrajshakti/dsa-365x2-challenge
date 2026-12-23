@@ -16,3 +16,23 @@ var appealSum = function (s) {
 
   return ans;
 };
+
+// With optimizations
+/**
+ * @param {string} s
+ * @return {number}
+ */
+var appealSum = function (s) {
+  const last = new Array(26).fill(-1);
+  let res = 0,
+    cur = 0;
+
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i) - 97;
+    cur += i - last[c];
+    last[c] = i;
+    res += cur;
+  }
+
+  return res;
+};
